@@ -33,6 +33,7 @@
                     <td>{{ $supplier->address }}</td>
                     <td>{{ $supplier->straps_count }}</td>
                     <td>
+                        <a class="btn btn-info btn-sm" href="{{ route('supplier.show', $supplier->id) }}">Show</a>
                         <a class="btn btn-warning btn-sm" href="{{ route('supplier.edit', $supplier->id) }}">Edit</a>
 
                         <form action="{{ route('supplier.destroy', $supplier->id) }}" method="POST" class="d-inline"

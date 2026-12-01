@@ -49,6 +49,14 @@ class SupplierController extends Controller
         return to_route('supplier.index')->with('success', 'Data supplier berhasil ditambahkan.');
     }
 
+    public function show(Supplier $supplier)
+    {
+        return view('supplier.show', [
+            'title' => 'Detail Supplier',
+            'supplier' => $supplier,
+        ]);
+    }
+
     public function edit(Supplier $supplier)
     {
         return view('supplier.edit', [

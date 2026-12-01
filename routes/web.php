@@ -20,6 +20,7 @@ Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->na
 Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
 
 Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
 
 Route::get('/', function () {
     return to_route('jam.index');
