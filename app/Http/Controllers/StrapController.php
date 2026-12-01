@@ -70,6 +70,14 @@ class StrapController extends Controller
         return to_route('strap.index')->with('success', 'Data strap berhasil ditambahkan.');
     }
 
+    public function show(Strap $strap)
+    {
+        return view('strap.show', [
+            'title' => 'Detail Strap',
+            'strap' => $strap->load('supplier'),
+        ]);
+    }
+
     public function edit(Strap $strap)
     {
         return view('strap.edit', [

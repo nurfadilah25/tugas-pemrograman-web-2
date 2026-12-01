@@ -38,6 +38,8 @@
                     <td>{{ $strap->description }}</td>
 
                     <td>
+                        <a class="btn btn-info btn-sm" href="{{ route('strap.show', $strap->id) }}">Show</a>
+
                         <a class="btn btn-warning btn-sm" href="{{ route('strap.edit', $strap->id) }}">Edit</a>
 
                         <form action="{{ route('strap.destroy', $strap->id) }}" method="POST" class="d-inline"

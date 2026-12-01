@@ -27,6 +27,7 @@ Route::get('/strap', [StrapController::class, 'index'])->name('strap.index');
 Route::get('/strap/create', [StrapController::class, 'create'])->name('strap.create');
 Route::post('/strap', [StrapController::class, 'store'])->name('strap.store');
 Route::get('/strap/{strap}/edit', [StrapController::class, 'edit'])->name('strap.edit');
+Route::get('/strap/{strap}', [StrapController::class, 'show'])->name('strap.show');
 Route::put('/strap/{strap}', [StrapController::class, 'update'])->name('strap.update');
 
 Route::put('/strap/{strap}', [StrapController::class, 'update'])->name('strap.update');
