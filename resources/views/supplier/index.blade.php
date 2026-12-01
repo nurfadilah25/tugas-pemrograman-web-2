@@ -34,6 +34,13 @@
                     <td>{{ $supplier->straps_count }}</td>
                     <td>
                         <a class="btn btn-warning btn-sm" href="{{ route('supplier.edit', $supplier->id) }}">Edit</a>
+
+                        <form action="{{ route('supplier.destroy', $supplier->id) }}" method="POST" class="d-inline"
+                            onsubmit="return confirm('Hapus supplier ini? Semua strap miliknya juga akan terhapus.')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach

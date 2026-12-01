@@ -75,4 +75,11 @@ class SupplierController extends Controller
 
         return to_route('supplier.index')->with('success', 'Data supplier berhasil diubah.');
     }
+
+    public function destroy(Supplier $supplier)
+    {
+        $supplier->delete();
+
+        return to_route('supplier.index')->with('success', 'Data supplier berhasil dihapus.');
+    }
 }

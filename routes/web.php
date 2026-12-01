@@ -19,6 +19,8 @@ Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.s
 Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->name('supplier.edit');
 Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
 
+Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+
 Route::get('/', function () {
     return to_route('jam.index');
 });
