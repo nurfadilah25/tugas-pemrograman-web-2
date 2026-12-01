@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\JamController;
+use App\Http\Controllers\StrapController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,8 @@ Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name(
 
 Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
 Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
+
+Route::get('/strap', [StrapController::class, 'index'])->name('strap.index');
 
 Route::get('/', function () {
     return to_route('jam.index');

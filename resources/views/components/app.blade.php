@@ -17,6 +17,7 @@
             <div class="navbar-nav">
                 <a class="nav-link" href="{{ route('jam.index') }}">Jam</a>
                 <a class="nav-link" href="{{ route('supplier.index') }}">Supplier</a>
+                <a class="nav-link" href="{{ route('strap.index') }}">Strap</a>
             </div>
         </div>
     </nav>
