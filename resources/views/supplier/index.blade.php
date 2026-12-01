@@ -4,6 +4,13 @@
         {{ $title }}
     </x-slot:title>
 
+    @if (session('success'))
+        <div class="alert alert-success my-3" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <a class="btn btn-primary my-3 py-2" href="{{ route('supplier.create') }}">Tambah Data Supplier</a>
     <table class="table table-bordered border-dark table-hover">
         <thead>
             <th>No</th>
