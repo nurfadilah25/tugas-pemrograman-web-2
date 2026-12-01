@@ -39,6 +39,14 @@
 
                     <td>
                         <a class="btn btn-warning btn-sm" href="{{ route('strap.edit', $strap->id) }}">Edit</a>
+
+                        <form action="{{ route('strap.destroy', $strap->id) }}" method="POST" class="d-inline"
+                            onsubmit="return confirm('Hapus strap ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                        </form>
+
                     </td>
                 </tr>
             @endforeach

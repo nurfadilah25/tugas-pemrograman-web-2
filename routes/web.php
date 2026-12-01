@@ -29,6 +29,9 @@ Route::post('/strap', [StrapController::class, 'store'])->name('strap.store');
 Route::get('/strap/{strap}/edit', [StrapController::class, 'edit'])->name('strap.edit');
 Route::put('/strap/{strap}', [StrapController::class, 'update'])->name('strap.update');
 
+Route::put('/strap/{strap}', [StrapController::class, 'update'])->name('strap.update');
+Route::delete('/strap/{strap}', [StrapController::class, 'destroy'])->name('strap.destroy');
+
 Route::get('/', function () {
     return to_route('jam.index');
 });

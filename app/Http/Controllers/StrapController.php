@@ -110,4 +110,11 @@ class StrapController extends Controller
 
         return to_route('strap.index')->with('success', 'Data strap berhasil diubah.');
     }
+
+    public function destroy(Strap $strap)
+    {
+        $strap->delete();
+
+        return to_route('strap.index')->with('success', 'Data strap berhasil dihapus.');
+    }
 }
