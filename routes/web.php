@@ -24,6 +24,8 @@ Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->n
 Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
 
 Route::get('/strap', [StrapController::class, 'index'])->name('strap.index');
+Route::get('/strap/create', [StrapController::class, 'create'])->name('strap.create');
+Route::post('/strap', [StrapController::class, 'store'])->name('strap.store');
 
 Route::get('/', function () {
     return to_route('jam.index');

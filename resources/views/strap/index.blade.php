@@ -4,6 +4,7 @@
         {{ $title }}
     </x-slot:title>
 
+    <a class="btn btn-primary my-3 py-2" href="{{ route('strap.create') }}">Tambah Data Strap</a>
     <table class="table table-bordered border-dark table-hover">
         <thead>
             <th>No</th>
