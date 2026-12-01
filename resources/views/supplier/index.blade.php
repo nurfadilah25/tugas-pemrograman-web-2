@@ -20,6 +20,7 @@
             <th>City</th>
             <th>Address</th>
             <th>Jumlah Strap</th>
+            <th>Aksi</th>
         </thead>
         <tbody>
             @foreach ($suppliers as $supplier)
@@ -31,6 +32,9 @@
                     <td>{{ $supplier->city }}</td>
                     <td>{{ $supplier->address }}</td>
                     <td>{{ $supplier->straps_count }}</td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" href="{{ route('supplier.edit', $supplier->id) }}">Edit</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

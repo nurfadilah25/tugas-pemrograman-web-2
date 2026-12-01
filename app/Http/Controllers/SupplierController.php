@@ -48,4 +48,31 @@ class SupplierController extends Controller
 
         return to_route('supplier.index')->with('success', 'Data supplier berhasil ditambahkan.');
     }
+
+    public function edit(Supplier $supplier)
+    {
+        return view('supplier.edit', [
+            'title' => 'Edit Data Supplier',
+            'supplier' => $supplier,
+        ]);
+    }
+
+    public function update(Request $request, Supplier $supplier)
+    {
+        $validated = $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:suppliers,email,'.$supplier->id,
+            'phone' => 'required',
+            'city' => 'required',
+            'address' => 'required',
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'email' => 'Format email tidak valid.',
+            'unique' => ':attribute sudah terdaftar.',
+        ]);
+
+        $supplier->update($validated);
+
+        return to_route('supplier.index')->with('success', 'Data supplier berhasil diubah.');
+    }
 }
