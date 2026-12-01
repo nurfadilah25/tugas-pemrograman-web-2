@@ -10,7 +10,17 @@
 </head>
 
 <body>
-  
+
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('jam.index') }}">Jam Tangan</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ route('jam.index') }}">Jam</a>
+                <a class="nav-link" href="{{ route('supplier.index') }}">Supplier</a>
+            </div>
+        </div>
+    </nav>
+
     <div class="bg-primary py-5 text-center text-white">
         <h1 class="fw-bold">{{ $title }}</h1>
     </div>

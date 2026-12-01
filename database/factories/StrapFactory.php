@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Strap;
+use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,7 @@ class StrapFactory extends Factory
     public function definition(): array
     {
         return [
-            'supplier_id' => SupplierFactory::factory(),
+            'supplier_id' => Supplier::factory(),
             'name' => fake()->randomElement(['Classic', 'Sport', 'Nato', 'Milanese', 'Racing']).' '.fake()->numerify('##'),
             'material' => fake()->randomElement(['Kulit', 'Silikon', 'Stainless Steel', 'Nylon', 'Karet']),
             'color' => fake()->randomElement(['Hitam', 'Coklat', 'Silver', 'Biru', 'Hijau', 'Merah']),

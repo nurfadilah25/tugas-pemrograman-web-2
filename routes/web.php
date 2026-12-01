@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\JamController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/jam', [JamController::class, 'index'])->name('jam.index');
@@ -10,6 +11,8 @@ Route::get('/jam/{jam}/edit', [JamController::class, 'edit'])->name('jam.edit');
 Route::put('/jam/{jam}', [JamController::class, 'update'])->name('jam.update');
 Route::delete('/jam/{jam}', [JamController::class, 'destroy'])->name('jam.destroy');
 Route::get('/jam/{jam}', [JamController::class, 'show'])->name('jam.show');
+
+Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 
 Route::get('/', function () {
     return to_route('jam.index');
