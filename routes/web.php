@@ -26,6 +26,8 @@ Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('s
 Route::get('/strap', [StrapController::class, 'index'])->name('strap.index');
 Route::get('/strap/create', [StrapController::class, 'create'])->name('strap.create');
 Route::post('/strap', [StrapController::class, 'store'])->name('strap.store');
+Route::get('/strap/{strap}/edit', [StrapController::class, 'edit'])->name('strap.edit');
+Route::put('/strap/{strap}', [StrapController::class, 'update'])->name('strap.update');
 
 Route::get('/', function () {
     return to_route('jam.index');

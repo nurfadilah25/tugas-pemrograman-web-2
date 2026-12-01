@@ -4,6 +4,12 @@
         {{ $title }}
     </x-slot:title>
 
+    @if (session('success'))
+        <div class="alert alert-success my-3" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <a class="btn btn-primary my-3 py-2" href="{{ route('strap.create') }}">Tambah Data Strap</a>
     <table class="table table-bordered border-dark table-hover">
         <thead>
@@ -16,6 +22,7 @@
             <th>Price</th>
             <th>Stock</th>
             <th>Description</th>
+            <th>Aksi</th>
         </thead>
         <tbody>
             @foreach ($straps as $strap)
@@ -29,6 +36,10 @@
                     <td>{{ $strap->price }}</td>
                     <td>{{ $strap->stock }}</td>
                     <td>{{ $strap->description }}</td>
+
+                    <td>
+                        <a class="btn btn-warning btn-sm" href="{{ route('strap.edit', $strap->id) }}">Edit</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

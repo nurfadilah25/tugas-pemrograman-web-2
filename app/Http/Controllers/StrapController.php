@@ -40,8 +40,74 @@ class StrapController extends Controller
 
     public function store(Request $request)
     {
+        $validated = $request->validate([
+            'supplier_id' => 'required|exists:suppliers,id',
+            'name' => 'required',
+            'material' => 'required',
+            'color' => 'required',
+            'width' => 'required|integer|min:1',
+            'price' => 'required|integer|min:0',
+            'stock' => 'required|integer|min:0',
+            'description' => 'required',
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'exists' => ':attribute yang dipilih tidak valid.',
+            'integer' => ':attribute harus berupa angka.',
+            'min' => ':attribute minimal :min.',
+        ], [
+            'supplier_id' => 'Supplier',
+            'name' => 'Nama',
+            'material' => 'Material',
+            'color' => 'Warna',
+            'width' => 'Lebar',
+            'price' => 'Harga',
+            'stock' => 'Stok',
+            'description' => 'Deskripsi',
+        ]);
+
         Strap::create($request->validate($this->rules()));
 
         return to_route('strap.index')->with('success', 'Data strap berhasil ditambahkan.');
+    }
+
+    public function edit(Strap $strap)
+    {
+        return view('strap.edit', [
+            'title' => 'Edit Data Strap',
+            'strap' => $strap,
+            'suppliers' => Supplier::orderBy('name')->get(),
+        ]);
+    }
+
+    public function update(Request $request, Strap $strap)
+    {
+        $validated = $request->validate([
+            'supplier_id' => 'required|exists:suppliers,id',
+            'name' => 'required',
+            'material' => 'required',
+            'color' => 'required',
+            'width' => 'required|integer|min:1',
+            'price' => 'required|integer|min:0',
+            'stock' => 'required|integer|min:0',
+            'description' => 'required',
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'exists' => ':attribute yang dipilih tidak valid.',
+            'integer' => ':attribute harus berupa angka.',
+            'min' => ':attribute minimal :min.',
+        ], [
+            'supplier_id' => 'Supplier',
+            'name' => 'Nama',
+            'material' => 'Material',
+            'color' => 'Warna',
+            'width' => 'Lebar',
+            'price' => 'Harga',
+            'stock' => 'Stok',
+            'description' => 'Deskripsi',
+        ]);
+
+        $strap->update($validated);
+
+        return to_route('strap.index')->with('success', 'Data strap berhasil diubah.');
     }
 }
