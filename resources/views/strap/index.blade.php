@@ -11,18 +11,20 @@
     @endif
 
     <a class="btn btn-primary my-3 py-2" href="{{ route('strap.create') }}">Tambah Data Strap</a>
-    <table class="table table-bordered border-dark table-hover">
+    <table id="tabel-strap"class="table table-bordered border-dark table-hover">
         <thead>
-            <th>No</th>
-            <th>Supplier</th>
-            <th>Name</th>
-            <th>Material</th>
-            <th>Color</th>
-            <th>Width (mm)</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th>Description</th>
-            <th>Aksi</th>
+            <tr>
+                <th>No</th>
+                <th>Supplier</th>
+                <th>Name</th>
+                <th>Material</th>
+                <th>Color</th>
+                <th>Width (mm)</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Description</th>
+                <th>Aksi</th>
+            </tr>
         </thead>
         <tbody>
             @foreach ($straps as $strap)
@@ -38,21 +40,34 @@
                     <td>{{ $strap->description }}</td>
 
                     <td>
-                        <a class="btn btn-info btn-sm" href="{{ route('strap.show', $strap->id) }}">Show</a>
+                        <div class="d-inline text-nowrap">
+                            <a class="btn btn-info btn-sm" href="{{ route('strap.show', $strap->id) }}">Show</a>
 
-                        <a class="btn btn-warning btn-sm" href="{{ route('strap.edit', $strap->id) }}">Edit</a>
+                            <a class="btn btn-warning btn-sm" href="{{ route('strap.edit', $strap->id) }}">Edit</a>
 
-                        <form action="{{ route('strap.destroy', $strap->id) }}" method="POST" class="d-inline"
-                            onsubmit="return confirm('Hapus strap ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                        </form>
-
+                            <form action="{{ route('strap.destroy', $strap->id) }}" method="POST" class="d-inline"
+                                onsubmit="return confirm('Hapus strap ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @endforeach
         </tbody>
     </table>
-
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#tabel-strap').DataTable({
+                    columnDefs: [{
+                        orderable: false,
+                        searchable: false,
+                        targets: -1
+                    }]
+                });
+            });
+        </script>
+    @endpush
 </x-app>

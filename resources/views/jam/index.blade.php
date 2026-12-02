@@ -12,17 +12,18 @@
 
     <a class="btn btn-primary my-3 py-2" href="{{ route('jam.create') }}">Tambah Data Jam</a>
 
-    <table class="table table-bordered border-dark table-hover">
+    <table id="tabel-jam" class="table table-bordered border-dark table-hover">
         <thead>
-
-            <th>No</th>
-            <th>Name</th>
-            <th>Brand</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th>Description</th>
-            <th>Aksi</th>
+            <tr>
+                <th>No</th>
+                <th>Name</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Description</th>
+                <th>Aksi</th>
+            </tr>
         </thead>
         <tbody>
             @foreach ($jams as $jam)
@@ -54,5 +55,17 @@
             @endforeach
         </tbody>
     </table>
-
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#tabel-jam').DataTable({
+                    columnDefs: [{
+                        orderable: false,
+                        searchable: false,
+                        targets: -1
+                    }]
+                });
+            });
+        </script>
+    @endpush
 </x-app>
